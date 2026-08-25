@@ -8,6 +8,12 @@ const enquirySchema = new mongoose.Schema(
       trim: true,
     },
 
+    countryCode: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
     email: {
       type: String,
       required: true,
@@ -16,12 +22,6 @@ const enquirySchema = new mongoose.Schema(
     },
 
     phone: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    destination: {
       type: String,
       required: true,
       trim: true,
@@ -36,6 +36,25 @@ const enquirySchema = new mongoose.Schema(
       type: Number,
       required: true,
       min: 1,
+    },
+
+    hotelCategory: {
+      type: String,
+      required: true,
+      enum: ["Standard", "Deluxe", "Luxury"],
+    },
+
+    children: {
+      type: Number,
+      required: true,
+      min: 0,
+      default: 0,
+    },
+
+    destination: {
+      type: String,
+      required: true,
+      trim: true,
     },
 
     message: {

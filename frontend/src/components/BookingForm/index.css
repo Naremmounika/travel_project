@@ -1,0 +1,20 @@
+.booking-form {
+  background: #ffffff;
+  padding: 32px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.booking-form p {
+  margin: 0;
+  color: #6b7280;
+  text-align: center;
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .booking-form {
+    padding: 24px 18px;
+  }
+}
