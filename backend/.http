@@ -1,0 +1,12 @@
+POST http://localhost:5000/api/enquiry
+Content-Type: application/json
+
+{
+  "name": "Mounika",
+  "email": "mounika@example.com",
+  "phone": "9876543210",
+  "destination": "Kerala",
+  "travelDate": "2026-12-20",
+  "travelers": 2,
+  "message": "I would like a 5-day Kerala trip."
+}
