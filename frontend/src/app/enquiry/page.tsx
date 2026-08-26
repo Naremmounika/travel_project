@@ -2,7 +2,6 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-
 import "./index.css";
 
 interface FormData {
@@ -50,9 +49,14 @@ export default function EnquiryPage() {
   const [formData, setFormData] =
     useState<FormData>(initialFormData);
 
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [errors, setErrors] =
+    useState<FormErrors>({});
+
   const [status, setStatus] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const [isSubmitting, setIsSubmitting] =
+    useState(false);
+
   const [showSuccessPopup, setShowSuccessPopup] =
     useState(false);
 
@@ -85,7 +89,9 @@ export default function EnquiryPage() {
     const name = formData.name.trim();
     const email = formData.email.trim();
     const phone = formData.phone.trim();
-    const destination = formData.destination.trim();
+    const destination =
+      formData.destination.trim();
+    const message = formData.message.trim();
 
     // Name
     if (!name) {
@@ -121,7 +127,7 @@ export default function EnquiryPage() {
     if (!phone) {
       newErrors.phone =
         "Please enter your phone number.";
-    } else if (!/^[6-9]\d{9}$/.test(phone)) {
+    } else if (!/^[0-9]{10}$/.test(phone)) {
       newErrors.phone =
         "Please enter a valid 10-digit phone number.";
     }
@@ -138,7 +144,7 @@ export default function EnquiryPage() {
         "Please select your travel date.";
     } else {
       const selectedDate = new Date(
-        formData.travelDate + "T00:00:00"
+        formData.travelDate
       );
 
       const today = new Date();
@@ -163,24 +169,18 @@ export default function EnquiryPage() {
     if (!formData.hotelCategory) {
       newErrors.hotelCategory =
         "Please select a hotel category.";
-    } else if (
-      !["Standard", "Deluxe", "Luxury"].includes(
-        formData.hotelCategory
-      )
-    ) {
-      newErrors.hotelCategory =
-        "Please select a valid hotel category.";
     }
 
     // Children
-    if (formData.children < 0) {
+    if (
+      formData.children === undefined ||
+      formData.children < 0
+    ) {
       newErrors.children =
         "Number of children cannot be negative.";
     }
 
     // Message
-    const message = formData.message.trim();
-
     if (!message) {
       newErrors.message =
         "Please tell us about your trip.";
@@ -201,7 +201,9 @@ export default function EnquiryPage() {
 
     const validationErrors = validateForm();
 
-    if (Object.keys(validationErrors).length > 0) {
+    if (
+      Object.keys(validationErrors).length > 0
+    ) {
       setErrors(validationErrors);
       return;
     }
@@ -221,12 +223,15 @@ export default function EnquiryPage() {
             countryCode: formData.countryCode,
             email: formData.email.trim(),
             phone: formData.phone.trim(),
-            destination: formData.destination.trim(),
+            destination:
+              formData.destination.trim(),
             travelDate: formData.travelDate,
             travelers: formData.travelers,
-            hotelCategory: formData.hotelCategory,
+            hotelCategory:
+              formData.hotelCategory,
             children: formData.children,
-            message: formData.message.trim(),
+            message:
+              formData.message.trim(),
           }),
         }
       );
@@ -265,19 +270,20 @@ export default function EnquiryPage() {
       <main className="enquiry-page">
         <div className="enquiry-container">
 
-          {/* Heading */}
           <div className="enquiry-heading">
             <span>PLAN YOUR TRIP</span>
 
-            <h1>Let&apos;s Create Your Journey</h1>
+            <h1>
+              Let Create Your Journey
+            </h1>
 
             <p>
-              Tell us about your travel plans and we&apos;ll
-              help you create an unforgettable experience.
+              Tell us about your travel plans
+              and we will help you create an
+              unforgettable experience.
             </p>
           </div>
 
-          {/* Form */}
           <form
             className="enquiry-form"
             onSubmit={handleSubmit}
@@ -286,6 +292,7 @@ export default function EnquiryPage() {
 
             {/* Name + Email */}
             <div className="form-row">
+
               <div className="form-group">
                 <label htmlFor="name">
                   Full Name
@@ -337,10 +344,12 @@ export default function EnquiryPage() {
                   </p>
                 )}
               </div>
+
             </div>
 
             {/* Country Code + Phone */}
             <div className="form-row">
+
               <div className="form-group">
                 <label htmlFor="countryCode">
                   Country Code
@@ -360,32 +369,25 @@ export default function EnquiryPage() {
                   <option value="+91">
                     India (+91)
                   </option>
+
                   <option value="+1">
                     USA / Canada (+1)
                   </option>
+
                   <option value="+44">
                     United Kingdom (+44)
                   </option>
+
                   <option value="+61">
                     Australia (+61)
                   </option>
+
                   <option value="+971">
                     UAE (+971)
                   </option>
+
                   <option value="+254">
                     Kenya (+254)
-                  </option>
-                  <option value="+94">
-                    Sri Lanka (+94)
-                  </option>
-                  <option value="+84">
-                    Vietnam (+84)
-                  </option>
-                  <option value="+255">
-                    Tanzania (+255)
-                  </option>
-                  <option value="+354">
-                    Iceland (+354)
                   </option>
                 </select>
 
@@ -408,7 +410,6 @@ export default function EnquiryPage() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="10-digit phone number"
-                  maxLength={10}
                   className={
                     errors.phone
                       ? "input-error"
@@ -422,10 +423,12 @@ export default function EnquiryPage() {
                   </p>
                 )}
               </div>
+
             </div>
 
-            {/* Destination + Travel Date */}
+            {/* Destination + Date */}
             <div className="form-row">
+
               <div className="form-group">
                 <label htmlFor="destination">
                   Destination
@@ -435,7 +438,9 @@ export default function EnquiryPage() {
                   id="destination"
                   name="destination"
                   type="text"
-                  value={formData.destination}
+                  value={
+                    formData.destination
+                  }
                   onChange={handleChange}
                   placeholder="Where do you want to go?"
                   className={
@@ -454,16 +459,20 @@ export default function EnquiryPage() {
 
               <div className="form-group">
                 <label htmlFor="travelDate">
-                  Travel Date
+                  Date of Travel
                 </label>
 
                 <input
                   id="travelDate"
                   name="travelDate"
                   type="date"
-                  value={formData.travelDate}
+                  value={
+                    formData.travelDate
+                  }
                   min={
-                    new Date().toISOString().split("T")[0]
+                    new Date()
+                      .toISOString()
+                      .split("T")[0]
                   }
                   onChange={handleChange}
                   className={
@@ -479,10 +488,12 @@ export default function EnquiryPage() {
                   </p>
                 )}
               </div>
+
             </div>
 
             {/* Travelers + Hotel */}
             <div className="form-row">
+
               <div className="form-group">
                 <label htmlFor="travelers">
                   Number of People
@@ -493,7 +504,9 @@ export default function EnquiryPage() {
                   name="travelers"
                   type="number"
                   min="1"
-                  value={formData.travelers}
+                  value={
+                    formData.travelers
+                  }
                   onChange={handleChange}
                   className={
                     errors.travelers
@@ -517,7 +530,9 @@ export default function EnquiryPage() {
                 <select
                   id="hotelCategory"
                   name="hotelCategory"
-                  value={formData.hotelCategory}
+                  value={
+                    formData.hotelCategory
+                  }
                   onChange={handleChange}
                   className={
                     errors.hotelCategory
@@ -528,12 +543,15 @@ export default function EnquiryPage() {
                   <option value="">
                     Select hotel category
                   </option>
+
                   <option value="Standard">
                     Standard
                   </option>
+
                   <option value="Deluxe">
                     Deluxe
                   </option>
+
                   <option value="Luxury">
                     Luxury
                   </option>
@@ -545,35 +563,34 @@ export default function EnquiryPage() {
                   </p>
                 )}
               </div>
+
             </div>
 
             {/* Children */}
-            <div className="form-row">
-              <div className="form-group">
-                <label htmlFor="children">
-                  Number of Children
-                </label>
+            <div className="form-group">
+              <label htmlFor="children">
+                Number of Children
+              </label>
 
-                <input
-                  id="children"
-                  name="children"
-                  type="number"
-                  min="0"
-                  value={formData.children}
-                  onChange={handleChange}
-                  className={
-                    errors.children
-                      ? "input-error"
-                      : ""
-                  }
-                />
+              <input
+                id="children"
+                name="children"
+                type="number"
+                min="0"
+                value={formData.children}
+                onChange={handleChange}
+                className={
+                  errors.children
+                    ? "input-error"
+                    : ""
+                }
+              />
 
-                {errors.children && (
-                  <p className="field-error">
-                    {errors.children}
-                  </p>
-                )}
-              </div>
+              {errors.children && (
+                <p className="field-error">
+                  {errors.children}
+                </p>
+              )}
             </div>
 
             {/* Message */}
@@ -603,7 +620,6 @@ export default function EnquiryPage() {
               )}
             </div>
 
-            {/* Submit */}
             <button
               type="submit"
               disabled={isSubmitting}
@@ -613,12 +629,12 @@ export default function EnquiryPage() {
                 : "Submit Enquiry"}
             </button>
 
-            {/* Backend Error */}
             {status && (
               <p className="form-status error">
                 {status}
               </p>
             )}
+
           </form>
         </div>
       </main>
@@ -644,9 +660,10 @@ export default function EnquiryPage() {
             </h2>
 
             <p>
-              Thank you for choosing Travel
-              Unbounded. We&apos;ve received your
-              enquiry and will contact you soon.
+              Thank you for choosing
+              Travel Unbounded. We have received
+              your enquiry and our travel expert
+              will contact you within 24 hours.
             </p>
 
             <button

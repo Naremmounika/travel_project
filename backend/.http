@@ -10,6 +10,6 @@ Content-Type: application/json
   "travelDate": "2026-12-20",
   "travelers": 2,
   "hotelCategory": "Deluxe",
-  "children": 1,
+  "children": -1,
   "message": "I would like a 5-day Kerala trip."
 }
